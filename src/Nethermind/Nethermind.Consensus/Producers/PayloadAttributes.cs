@@ -240,10 +240,14 @@ public class PayloadAttributes
         }
 
         // This FCU version doesn't support this fork at all (e.g. V3 attrs sent to FCUv2).
+        // From Amsterdam on, a timestamp past what the FCU version supports is an unsupported fork
+        // rather than malformed attributes (amsterdam.md, "Update the methods of previous forks").
         if (!IsSupportedFcuForkCombination(fcuVersion, actualVersion))
         {
             error = $"{methodName}{fcuVersion} expected";
-            return PayloadAttributesValidationResult.InvalidPayloadAttributes;
+            return timestampVersion >= PayloadAttributesVersions.V4 && timestampVersion > fcuVersion
+                ? PayloadAttributesValidationResult.UnsupportedFork
+                : PayloadAttributesValidationResult.InvalidPayloadAttributes;
         }
 
         error = null;

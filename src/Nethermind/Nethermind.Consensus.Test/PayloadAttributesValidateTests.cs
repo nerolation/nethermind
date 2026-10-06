@@ -46,6 +46,8 @@ public class PayloadAttributesValidateTests
             PayloadAttributesValidationResult.InvalidPayloadAttributes, null!, null! },
         new object[] { /* isAmsterdam */ true, /* withSlot */ false, /* fcu */ PayloadAttributesVersions.V3,
             PayloadAttributesValidationResult.UnsupportedFork, null!, null! },
+        new object[] { /* isAmsterdam */ true, /* withSlot */ true, /* fcu */ PayloadAttributesVersions.V3,
+            PayloadAttributesValidationResult.UnsupportedFork, null!, null! },
     ];
 
     [TestCaseSource(nameof(ValidateCases))]
